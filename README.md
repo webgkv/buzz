@@ -11,7 +11,8 @@ This fork restores that platform on the modern codebase.
 
 [![Upstream](https://img.shields.io/badge/upstream-chidiwilliams%2Fbuzz-blue)](https://github.com/chidiwilliams/buzz)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-[![CI](https://github.com/webgkv/buzz/actions/workflows/ci.yml/badge.svg)](https://github.com/webgkv/buzz/actions/workflows/ci.yml)
+![GitHub release (latest by date)](https://img.shields.io/github/v/release/webgkv/buzz)
+[![Github all releases](https://img.shields.io/github/downloads/webgkv/buzz/total.svg)](https://github.com/webgkv/buzz/releases)
 
 ![Buzz](https://raw.githubusercontent.com/chidiwilliams/buzz/refs/heads/main/buzz/assets/buzz-banner.jpg)
 
