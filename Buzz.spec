@@ -4,7 +4,7 @@ import os.path
 import platform
 import shutil
 
-from PyInstaller.utils.hooks import collect_data_files, copy_metadata
+from PyInstaller.utils.hooks import collect_data_files, copy_metadata, collect_submodules
 
 from buzz.__version__ import VERSION
 
@@ -35,6 +35,8 @@ datas += copy_metadata("treetable")
 datas += copy_metadata("soundfile")
 datas += copy_metadata("dora-search")
 datas += copy_metadata("lhotse")
+# SciPy pieces required at import by transformers (often missed by Analysis)
+datas += collect_data_files("scipy")
 
 # Catch build failure on Intel Macs
 try:
@@ -131,7 +133,7 @@ a = Analysis(
         "soundfile",
         "_soundfile_data",
         "lhotse",
-    ],
+    ] + collect_submodules("scipy"),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
