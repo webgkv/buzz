@@ -85,7 +85,7 @@ dependencies = [
     "torchcodec>=0.16.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "datasets>=5.0.1",
 ]
-repository = "https://github.com/chidiwilliams/buzz"
+repository = "https://github.com/webgkv/buzz"
 documentation = "https://chidiwilliams.github.io/buzz/docs"
 
 [project.scripts]

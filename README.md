@@ -51,7 +51,7 @@ We **keep** full Windows and Linux support in the source tree (same as upstream)
 Unchanged from upstream Buzz: file/YouTube transcription, live mic, multiple
 Whisper backends, exports (TXT/SRT/VTT), viewer, folder watch, CLI, plugins.
 
-Docs: [upstream documentation](https://chidiwilliams.github.io/buzz/).
+Docs: [upstream documentation](https://chidiwilliams.github.io/buzz/) (this fork does not host a separate docs site).
 
 ## Build & run (Intel Mac, developers)
 
@@ -71,9 +71,9 @@ Unsigned `.dmg`:
 pixi run bundle-unsigned   # → dist/
 ```
 
-More detail: [CONTRIBUTING.md](CONTRIBUTING.md) → **Intel Mac**.
+More detail: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Other platforms from source: use upstream CONTRIBUTING steps against this repo.
+Product docs (features, preferences, FAQ): [upstream documentation](https://chidiwilliams.github.io/buzz/).
 
 ## Upstream
 

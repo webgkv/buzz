@@ -24,9 +24,9 @@ from buzz.settings.settings import APP_NAME
 
 class AboutDialog(QDialog):
     GITHUB_API_LATEST_RELEASE_URL = (
-        "https://api.github.com/repos/chidiwilliams/buzz/releases/latest"
+        "https://api.github.com/repos/webgkv/buzz/releases/latest"
     )
-    GITHUB_LATEST_RELEASE_URL = "https://github.com/chidiwilliams/buzz/releases/latest"
+    GITHUB_LATEST_RELEASE_URL = "https://github.com/webgkv/buzz/releases/latest"
 
     def __init__(
         self,

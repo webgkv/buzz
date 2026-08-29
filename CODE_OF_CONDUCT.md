@@ -59,8 +59,9 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-williamschidi1@gmail.com.
+reported via GitHub issues on this fork:
+https://github.com/webgkv/buzz/issues
+(For the original Buzz project, see https://github.com/chidiwilliams/buzz.)
 
 All complaints will be reviewed and investigated promptly and fairly.
 
