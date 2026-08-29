@@ -1,9 +1,6 @@
 # Buzz (Intel Mac fork)
 
-**Upstream (original project):** https://github.com/chidiwilliams/buzz
-
 Fork of [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) — same app, **Buzz**.
-This fork is distributed under **GPL-3.0-or-later** (see [License](#license)).
 
 **Goal:** keep the *current* Buzz working on **Intel (x86_64) Macs** and ship a
 ready-to-run **`.dmg`** on [Releases](https://github.com/webgkv/buzz/releases)
