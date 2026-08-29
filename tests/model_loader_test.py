@@ -178,7 +178,7 @@ class TestModelType:
             ("Linux", "x86_64", True),
             ("Windows", "AMD64", True),
             ("Darwin", "arm64", True),
-            ("Darwin", "x86_64", False),  # Faster Whisper not available on macOS x86_64
+            ("Darwin", "x86_64", True),
         ],
     )
     def test_is_available(self, platform_system, platform_machine, expected_faster_whisper):

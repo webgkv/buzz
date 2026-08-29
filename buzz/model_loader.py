@@ -193,13 +193,8 @@ class ModelType(enum.Enum):
         )
 
     def is_available(self):
-        if (
-            # Hide Faster Whisper option on macOS x86_64
-            # See: https://github.com/SYSTRAN/faster-whisper/issues/541
-            (self == ModelType.FASTER_WHISPER
-                and platform.system() == "Darwin" and platform.machine() == "x86_64")
-        ):
-            return False
+        # Faster Whisper is available on Intel Mac when OpenMP conflict is handled
+        # via KMP_DUPLICATE_LIB_OK (set in buzz.buzz on darwin/x86_64).
         return True
 
     def is_manually_downloadable(self):

@@ -40,3 +40,8 @@ benchmarks.json
 /.flatpak-builder
 /repo
 /nemo_msdd_configs
+
+# Local Intel Mac dependency spikes / pixi envs
+/intel-spike/
+/intel-spike-313/
+/.pixi/

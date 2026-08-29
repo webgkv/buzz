@@ -1,5 +1,3 @@
-import platform
-
 import pytest
 
 from buzz.widgets.model_type_combo_box import ModelTypeComboBox
@@ -15,12 +13,6 @@ class TestModelTypeComboBox:
                     "Whisper.cpp",
                     "Hugging Face",
                     "Faster Whisper",
-                    "OpenAI Whisper API",
-                    # Faster Whisper is not available on macOS x86_64
-                ] if not (platform.system() == "Darwin" and platform.machine() == "x86_64") else [
-                    "Whisper",
-                    "Whisper.cpp",
-                    "Hugging Face",
                     "OpenAI Whisper API",
                 ],
             ),

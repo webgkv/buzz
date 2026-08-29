@@ -4,6 +4,8 @@ version := 1.4.5
 mac_app_path := ./dist/Buzz.app
 mac_zip_path := ./dist/Buzz-${version}-mac.zip
 mac_dmg_path := ./dist/Buzz-${version}-mac.dmg
+# GitHub Releases / upstream naming: Buzz-1.4.5-mac-X64.dmg on Intel
+mac_dmg_release_path := ./dist/Buzz-${version}-mac-X64.dmg
 
 bundle_windows: dist/Buzz
 	# Sanity-check: both halves of OpenSSL must ship together, otherwise users with
@@ -14,6 +16,9 @@ bundle_windows: dist/Buzz
 bundle_mac: dist/Buzz.app codesign_all_mac zip_mac notarize_zip staple_app_mac dmg_mac
 
 bundle_mac_unsigned: dist/Buzz.app zip_mac dmg_mac_unsigned
+ifeq ($(shell uname -m), x86_64)
+	cp -f "${mac_dmg_path}" "${mac_dmg_release_path}"
+endif
 
 bundle_appimage: dist/Buzz
 	./appimage/build-appimage.sh
@@ -112,6 +117,7 @@ endif
 	cp whisper.cpp/build/bin/whisper-server buzz/whisper_cpp/ || true
 	cp whisper.cpp/build/src/libwhisper.dylib buzz/whisper_cpp/ || true
 	cp whisper.cpp/build/ggml/src/libggml* buzz/whisper_cpp/ || true
+	cp whisper.cpp/build/ggml/src/ggml-blas/libggml-blas* buzz/whisper_cpp/ || true
 	test -f buzz/whisper_cpp/ggml-silero-v6.2.0.bin || curl -L -o buzz/whisper_cpp/ggml-silero-v6.2.0.bin https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin
 endif
 

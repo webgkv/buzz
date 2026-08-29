@@ -7,6 +7,11 @@ import sys
 from pathlib import Path
 from typing import TextIO
 
+# Intel Mac: torch (conda) and ctranslate2 (PyPI) ship different OpenMP runtimes.
+# Allow both so Faster Whisper can run in the same process (and in frozen .app builds).
+if sys.platform == "darwin" and platform.machine() == "x86_64":
+    os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
 # Set up CUDA library paths before any torch imports
 # This must happen before platformdirs or any other imports that might indirectly load torch
 import buzz.cuda_setup  # noqa: F401

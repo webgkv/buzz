@@ -83,6 +83,22 @@ On versions prior to Ubuntu 24.04 install `sudo apt-get install --no-install-rec
 5. Install the dependencies `uv sync`
 6. Run Buzz `uv run buzz`
 
+#### Intel Mac (x86_64)
+
+PyPI no longer ships `torch` for Intel macOS. This fork builds with **pixi + conda-forge** for
+`torch`/`torchaudio`/`torchcodec`, and `uv` for the rest. Frozen `.dmg` builds embed these
+libraries — end users do not need pixi.
+
+1. Install [pixi](https://pixi.sh) and uv
+2. `pixi install`
+3. `pixi run sync`   # `uv sync --active` into the pixi env
+4. `pixi run make buzz/whisper_cpp`
+5. Run: `pixi run buzz`
+6. Unsigned release bundle: `pixi run bundle-unsigned`
+
+`KMP_DUPLICATE_LIB_OK` is set automatically in the app on Intel Mac so Faster Whisper works
+alongside torch without manual environment setup.
+
 
 
 ### Windows

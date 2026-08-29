@@ -6,8 +6,7 @@ description = ""
 authors = [{ name = "Chidi Williams", email = "williamschidi1@gmail.com" }]
 requires-python = ">=3.13,<3.14"
 readme = "README.md"
-# License format change to remove warning in PyPI will cause snap not to build
-license = { text = "MIT" }
+license = { text = "GPL-3.0-or-later" }
 dependencies = [
     "sounddevice>=0.5.6,<0.6",
     "humanize>=4.16.0,<5",
@@ -27,12 +26,13 @@ dependencies = [
     "transformers>=5.15.1,<6",
     "accelerate>=1.14.0,<2",
     "peft>=0.20.0,<1",
-    "bitsandbytes>=0.45.0",
+    "bitsandbytes>=0.45.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "polib>=1.2.0,<2",
     "srt-equalizer>=0.1.10,<0.2",
-    # For ARM macOS (arm64) - use latest CPU-only versions from PyPI
-    "torch==2.8.0; sys_platform == 'darwin'",
-    "torchaudio==2.8.0; sys_platform == 'darwin'",
+    # Apple Silicon macOS - CPU-only wheels from PyPI
+    "torch==2.8.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "torchaudio==2.8.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    # Intel macOS - torch/torchaudio come from conda-forge (see pixi.toml); no PyPI wheels
     "ctranslate2>=4.6.2,<5; sys_platform == 'darwin'",
     # For Linux/Windows - use CUDA versions from the pytorch index
     # (routed via tool.uv.sources below to ensure CUDA 12.9 compatibility)
@@ -71,7 +71,9 @@ dependencies = [
     # nemo-toolkit-asr is NVIDIA's ASR-only split package; 2.8.0rc2 is the first
     # release to unpin transformers (allows 5.x). Regular nemo-toolkit caps at
     # transformers <4.58. cuda-bindings pinned <13 below to stay on CUDA 12.
-    "nemo-toolkit-asr[asr]==2.8.0rc2",
+    # On Intel Mac, uv cannot resolve nemo's torch>=2.6 pin (no PyPI wheels);
+    # install nemo later with pip against conda-forge torch (speaker ID path).
+    "nemo-toolkit-asr[asr]==2.8.0rc2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     # nemo-toolkit-asr leaves cuda-bindings unpinned; keep it on CUDA 12 to match torch cu129
     "cuda-bindings>=12.6,<13; sys_platform != 'darwin'",
     "nltk>=3.10.3",
@@ -80,7 +82,7 @@ dependencies = [
     "coverage==7.15.4",
     "certifi>=2026.7.22",
     "truststore>=0.10.4",
-    "torchcodec>=0.16.0",
+    "torchcodec>=0.16.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "datasets>=5.0.1",
 ]
 repository = "https://github.com/chidiwilliams/buzz"
@@ -117,12 +119,14 @@ build = [
 
 [tool.uv]
 index-strategy = "unsafe-best-match"
-# Intel macOS (darwin/x86_64) is no longer supported: torch shipped no
-# Intel-macOS wheels after 2.2.2, which in turn has no cp313 wheels.
+# Intel macOS is supported in this fork via conda-forge torch (pixi.toml).
+# PyPI has no Intel-macOS torch wheels after 2.2.2; torch is omitted from
+# uv deps on darwin/x86_64 and provided by the pixi environment instead.
 environments = [
     "sys_platform == 'linux'",
     "sys_platform == 'win32'",
     "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
 ]
 default-groups = [
     "dev",
@@ -131,11 +135,11 @@ default-groups = [
 
 [tool.uv.sources]
 torch = [
-    { index = "PyPI", marker = "sys_platform == 'darwin'" },
+    { index = "PyPI", marker = "sys_platform == 'darwin' and platform_machine == 'arm64'" },
     { index = "pytorch-cu129", marker = "sys_platform != 'darwin'" },
 ]
 torchaudio = [
-    { index = "PyPI", marker = "sys_platform == 'darwin'" },
+    { index = "PyPI", marker = "sys_platform == 'darwin' and platform_machine == 'arm64'" },
     { index = "pytorch-cu129", marker = "sys_platform != 'darwin'" },
 ]
 

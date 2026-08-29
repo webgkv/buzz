@@ -1,0 +1,26 @@
+# Intel macOS build/runtime environment.
+# PyPI has no torch wheels for darwin/x86_64 after 2.2.2; conda-forge still does.
+# End users of a frozen .app/.dmg do not need pixi — this is for develop + PyInstaller.
+[workspace]
+name = "buzz"
+channels = ["conda-forge"]
+platforms = ["osx-64"]
+
+[dependencies]
+python = "3.13.*"
+pip = "*"
+pytorch = ">=2.8"
+torchaudio = ">=2.8"
+torchcodec = ">=0.16"
+ffmpeg = "*"
+cmake = ">=4.2"
+pkg-config = "*"
+llvmlite = ">=0.44"
+numba = ">=0.61"
+
+[tasks]
+# Install Buzz + PyPI deps into the pixi env (torch already provided by conda).
+# uv sync cannot resolve torch for darwin/x86_64 (no PyPI wheels); pip can reuse conda torch.
+sync = "python -m pip install -e . --group dev --group build"
+buzz = "buzz"
+bundle-unsigned = "make bundle_mac_unsigned"
