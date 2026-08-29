@@ -4,8 +4,8 @@ version := 1.4.5
 mac_app_path := ./dist/Buzz.app
 mac_zip_path := ./dist/Buzz-${version}-mac.zip
 mac_dmg_path := ./dist/Buzz-${version}-mac.dmg
-# GitHub Releases / upstream naming: Buzz-1.4.5-mac-X64.dmg on Intel
-mac_dmg_release_path := ./dist/Buzz-${version}-mac-X64.dmg
+# GitHub Releases naming for this fork: Buzz-1.4.5-mac-intel-X64.dmg
+mac_dmg_release_path := ./dist/Buzz-${version}-mac-intel-X64.dmg
 
 bundle_windows: dist/Buzz
 	# Sanity-check: both halves of OpenSSL must ship together, otherwise users with
