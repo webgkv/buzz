@@ -11,7 +11,6 @@ This fork restores that platform on the modern codebase.
 [![Upstream](https://img.shields.io/badge/upstream-chidiwilliams%2Fbuzz-blue)](https://github.com/chidiwilliams/buzz)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/webgkv/buzz)
-[![Github all releases](https://img.shields.io/github/downloads/webgkv/buzz/total.svg)](https://github.com/webgkv/buzz/releases)
 
 ![Buzz](https://raw.githubusercontent.com/chidiwilliams/buzz/refs/heads/main/buzz/assets/buzz-banner.jpg)
 
@@ -22,7 +21,13 @@ This fork restores that platform on the modern codebase.
 | **Intel Mac** | **[This fork’s Releases](https://github.com/webgkv/buzz/releases)** (`.dmg`) |
 | Apple Silicon / Windows / Linux | [Upstream Buzz](https://github.com/chidiwilliams/buzz) (or build from this source) |
 
-Until the first Intel build is published here, use source (below) or upstream **1.4.5**.
+## Scope & maintenance
+
+This is a **best-effort** Intel Mac packaging fork. Tracking upstream and
+porting newer Buzz versions is **not guaranteed** — releases may lag or stop
+when conda-forge / PyTorch support for darwin/x86_64 changes or when time runs
+out. Prefer [upstream Buzz](https://github.com/chidiwilliams/buzz) if you are
+on Apple Silicon, Windows, or Linux.
 
 ## Why this fork exists
 
@@ -38,8 +43,8 @@ without manual environment variables.
 We **keep** full Windows and Linux support in the source tree (same as upstream).
 
 - Useful if you want to build/run from *this* fork’s patches on those OSes
-- Makes merging upstream updates straightforward
-- Our **published binaries** prioritize Intel Mac; Win/Linux installers remain upstream’s job unless we add them later
+- Makes occasional upstream merges easier when we do them
+- Published binaries prioritize Intel Mac; Win/Linux installers remain upstream’s job unless we add them later
 
 ## Features
 
@@ -74,7 +79,7 @@ Other platforms from source: use upstream CONTRIBUTING steps against this repo.
 
 - **Original repository:** [https://github.com/chidiwilliams/buzz](https://github.com/chidiwilliams/buzz)
 - **Documentation:** [https://chidiwilliams.github.io/buzz/](https://chidiwilliams.github.io/buzz/)
-- We track upstream and maintain the Intel packaging path
+- We may merge upstream when practical; continuous tracking is not promised (see **Scope & maintenance**)
 
 ## License
 
