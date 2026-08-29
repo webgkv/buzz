@@ -1,11 +1,8 @@
 name: CI
+# Auto CI disabled on this fork (no upstream secrets / Intel packaging is local).
+# Run manually from Actions → CI → Run workflow when needed.
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - "*"
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
