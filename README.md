@@ -3,8 +3,7 @@
 Fork of [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) — same app, **Buzz**.
 
 **Goal:** keep the *current* Buzz working on **Intel (x86_64) Macs** and ship a
-ready-to-run **`.dmg`** on [Releases](https://github.com/webgkv/buzz/releases)
-(no conda/pixi for end users).
+ready-to-run **`.dmg`** on [Releases](https://github.com/webgkv/buzz/releases).
 
 Upstream no longer supports Intel Macs (last Intel-capable release: **1.4.5**).
 This fork restores that platform on the modern codebase.
